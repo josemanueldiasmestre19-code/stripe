@@ -15,7 +15,7 @@ export default function TermosPage() {
         Estes Termos de Serviço (&quot;Termos&quot;) regulam a utilização do
         website e a contratação dos serviços disponibilizados pela{" "}
         {siteConfig.name} ({siteConfig.legalName}, doravante &quot;
-        {siteConfig.name}&quot;, &quot;nós&quot; ou &quot;a Sitefy&quot;). Ao
+        {siteConfig.name}&quot;, &quot;nós&quot; ou &quot;a {siteConfig.name}&quot;). Ao
         reservar um dos nossos pacotes, confirmas que leste e aceitas estes
         Termos.
       </p>

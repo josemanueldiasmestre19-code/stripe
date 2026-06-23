@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
+import { Logo } from "./Logo";
 
 const legalLinks = [
   { href: "/termos", label: "Termos de Serviço" },
@@ -9,12 +10,12 @@ const legalLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white">
-      <div className="section py-12">
+    <footer className="border-t border-slate-100 bg-slate-50">
+      <div className="section py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <p className="text-lg font-bold text-slate-900">{siteConfig.name}</p>
-            <p className="mt-2 max-w-xs text-sm text-slate-600">{siteConfig.tagline}</p>
+            <Logo href="/" iconSize="h-8 w-8" textSize="text-base" />
+            <p className="mt-3 max-w-xs text-sm text-slate-500">{siteConfig.tagline}</p>
           </div>
 
           <div>
@@ -49,15 +50,17 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-100 pt-8 text-sm text-slate-500">
-          <p>{siteConfig.legalName}</p>
-          <p className="mt-1">
-            Contacto:{" "}
-            <a href={`mailto:${siteConfig.email}`} className="hover:text-slate-900">
-              {siteConfig.email}
-            </a>
-          </p>
-          <p className="mt-4">
+        <div className="mt-10 flex flex-col gap-1 border-t border-slate-200 pt-8 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p>{siteConfig.legalName}</p>
+            <p className="mt-1">
+              Contacto:{" "}
+              <a href={`mailto:${siteConfig.email}`} className="transition-colors hover:text-slate-700">
+                {siteConfig.email}
+              </a>
+            </p>
+          </div>
+          <p className="mt-4 sm:mt-0">
             © {new Date().getFullYear()} {siteConfig.name}. Todos os direitos reservados.
           </p>
         </div>

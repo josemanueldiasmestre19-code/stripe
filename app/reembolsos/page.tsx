@@ -92,7 +92,7 @@ export default function ReembolsosPage() {
         sobre um novo prazo.
       </p>
 
-      <h2>7. Cancelamento por parte da Sitefy</h2>
+      <h2>7. Cancelamento por parte da LaunchForge</h2>
       <p>
         No caso (raro) de não conseguirmos cumprir o prazo de entrega
         acordado por razões da nossa responsabilidade, ou de decidirmos não

@@ -1,4 +1,4 @@
-# Sitefy — landing page de serviço produtizado
+# LaunchForge — landing page de serviço produtizado
 
 One-page em Next.js (App Router) + Tailwind CSS para vender, a preço fixo,
 um serviço de criação de landing pages, com checkout via Stripe e páginas
