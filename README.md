@@ -62,7 +62,7 @@ enviar emails de verdade:
 
    ```
    RESEND_API_KEY=re_...
-   CONTACT_EMAIL=ola@sitefy.pt
+   CONTACT_EMAIL=launchforgehelps@gmail.com
    CONTACT_FROM_EMAIL=onboarding@resend.dev
    ```
 
