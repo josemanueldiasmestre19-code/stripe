@@ -24,7 +24,7 @@ export default function TermosPage() {
       <p>
         A {siteConfig.name} presta um serviço produtizado de criação de
         landing pages e sites profissionais, vendido em pacotes de preço
-        fixo (Essencial, Profissional e Premium), descritos em detalhe na
+        fixo, descritos em detalhe na
         página inicial, na secção{" "}
         <Link href="/#pacotes">Pacotes</Link>. Cada pacote especifica os
         entregáveis incluídos, o prazo de entrega e o número de rondas de
@@ -57,7 +57,8 @@ export default function TermosPage() {
         </li>
       </ol>
       <p>
-        O prazo de entrega indicado em cada pacote (5 ou 7 dias úteis) começa
+        O prazo de entrega indicado em cada pacote (entre 2 dias úteis e 3–4
+        semanas, consoante o pacote escolhido) começa
         a contar a partir do momento em que recebemos o formulário de
         briefing <strong>e</strong> todos os conteúdos necessários (textos,
         imagens, logótipo e demais materiais). Caso estes elementos sejam
@@ -76,7 +77,8 @@ export default function TermosPage() {
 
       <h2>4. Revisões e alterações</h2>
       <p>
-        Cada pacote inclui um número fixo de rondas de revisão (1, 2 ou 3,
+        Cada pacote inclui um número fixo de rondas de revisão (indicado na
+        secção Pacotes, podendo ir de nenhuma ronda até revisões ilimitadas
         conforme o pacote escolhido), a utilizar durante a fase de
         desenvolvimento. Uma &quot;ronda de revisão&quot; corresponde a um
         conjunto de pedidos de ajuste a conteúdos, layout ou estilo, dentro

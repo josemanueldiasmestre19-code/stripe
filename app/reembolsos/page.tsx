@@ -55,18 +55,11 @@ export default function ReembolsosPage() {
       </p>
 
       <h2>5. Revisões incluídas e revisões adicionais</h2>
-      <p>Cada pacote inclui um número fixo de rondas de revisão:</p>
-      <ul>
-        <li>
-          <strong>Essencial</strong> — 1 ronda de revisões;
-        </li>
-        <li>
-          <strong>Profissional</strong> — 2 rondas de revisões;
-        </li>
-        <li>
-          <strong>Premium</strong> — 3 rondas de revisões.
-        </li>
-      </ul>
+      <p>
+        Cada pacote inclui um número fixo de rondas de revisão, indicado na
+        página <Link href="/#pacotes">Pacotes</Link> — desde pacotes sem
+        revisões incluídas até revisões ilimitadas no pacote Empresarial.
+      </p>
       <p>
         Uma ronda de revisão consiste num conjunto de pedidos de ajuste a
         conteúdos, layout ou estilo, dentro do âmbito acordado no briefing
