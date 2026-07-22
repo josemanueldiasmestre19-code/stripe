@@ -1,4 +1,5 @@
 import { ChevronDownIcon } from "./icons";
+import { Reveal } from "./Reveal";
 
 const faqs = [
   {
@@ -36,7 +37,7 @@ const faqs = [
 export function FAQ() {
   return (
     <section id="faq" className="section scroll-mt-20 py-16 sm:py-24">
-      <div className="max-w-2xl">
+      <Reveal className="max-w-2xl">
         <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
           Perguntas frequentes
         </h2>
@@ -44,19 +45,19 @@ export function FAQ() {
           Não encontraste o que procuravas? Manda-nos uma mensagem na secção
           de contacto abaixo.
         </p>
-      </div>
+      </Reveal>
 
-      <div className="mt-10 divide-y divide-slate-200 border-t border-b border-slate-200">
+      <Reveal delay={100} className="mt-10 divide-y divide-slate-200 border-t border-b border-slate-200">
         {faqs.map((faq) => (
           <details key={faq.question} className="group py-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-slate-900">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-2 -mx-2 text-base font-medium text-slate-900 transition-colors hover:bg-slate-50">
               {faq.question}
               <ChevronDownIcon className="h-5 w-5 flex-shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
             </summary>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">{faq.answer}</p>
+            <p className="mt-3 px-2 text-base leading-relaxed text-slate-600">{faq.answer}</p>
           </details>
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }

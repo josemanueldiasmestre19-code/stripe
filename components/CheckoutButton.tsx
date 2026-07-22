@@ -11,6 +11,14 @@ interface CheckoutButtonProps {
   paymentLink?: string;
 }
 
+function buttonClass(highlight?: boolean) {
+  return `inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-sm transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 ${
+    highlight
+      ? "bg-brand-600 text-white hover:bg-brand-700 hover:shadow-lg hover:shadow-brand-500/30"
+      : "border border-slate-300 text-slate-900 hover:border-slate-400 hover:bg-slate-50 hover:shadow-md"
+  }`;
+}
+
 export function CheckoutButton({ packageId, label, highlight, paymentLink }: CheckoutButtonProps) {
   const [loading, setLoading] = useState(false);
   const [notConfigured, setNotConfigured] = useState(false);
@@ -18,14 +26,7 @@ export function CheckoutButton({ packageId, label, highlight, paymentLink }: Che
 
   if (paymentLink) {
     return (
-      <a
-        href={paymentLink}
-        className={`inline-flex w-full items-center justify-center rounded-full px-6 py-3 text-sm font-semibold shadow-sm transition-colors ${
-          highlight
-            ? "bg-brand-600 text-white hover:bg-brand-700"
-            : "border border-slate-300 text-slate-900 hover:border-slate-400 hover:bg-slate-50"
-        }`}
-      >
+      <a href={paymentLink} className={buttonClass(highlight)}>
         {label}
       </a>
     );
@@ -67,11 +68,7 @@ export function CheckoutButton({ packageId, label, highlight, paymentLink }: Che
       <div className="space-y-2">
         <a
           href={`mailto:${siteConfig.email}?subject=Reserva%20de%20pacote&body=Olá%2C%20gostaria%20de%20reservar%20o%20pacote.`}
-          className={`inline-flex w-full items-center justify-center rounded-full px-6 py-3 text-sm font-semibold shadow-sm transition-colors ${
-            highlight
-              ? "bg-brand-600 text-white hover:bg-brand-700"
-              : "border border-slate-300 text-slate-900 hover:border-slate-400 hover:bg-slate-50"
-          }`}
+          className={buttonClass(highlight)}
         >
           Reservar por email
         </a>
@@ -84,16 +81,7 @@ export function CheckoutButton({ packageId, label, highlight, paymentLink }: Che
 
   return (
     <div>
-      <button
-        type="button"
-        onClick={handleClick}
-        disabled={loading}
-        className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-70 ${
-          highlight
-            ? "bg-brand-600 text-white hover:bg-brand-700"
-            : "border border-slate-300 text-slate-900 hover:border-slate-400 hover:bg-slate-50"
-        }`}
-      >
+      <button type="button" onClick={handleClick} disabled={loading} className={buttonClass(highlight)}>
         {loading ? (
           <>
             <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">

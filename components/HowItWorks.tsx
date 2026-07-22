@@ -1,3 +1,5 @@
+import { Reveal } from "./Reveal";
+
 const steps = [
   {
     number: "1",
@@ -25,20 +27,20 @@ const steps = [
 export function HowItWorks() {
   return (
     <section id="como-funciona" className="section scroll-mt-20 py-16 sm:py-24">
-      <div className="max-w-2xl">
+      <Reveal className="max-w-2xl">
         <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
           Como funciona
         </h2>
         <p className="mt-4 text-lg text-slate-600">
           Um processo simples, em 3 passos, do briefing à entrega.
         </p>
-      </div>
+      </Reveal>
 
       <div className="mt-12 grid gap-8 sm:grid-cols-3">
         {steps.map((step, index) => (
-          <div key={step.title} className="relative">
+          <Reveal key={step.title} delay={index * 120} className="group relative">
             <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-brand-600 text-lg font-bold text-white">
+              <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-brand-600 text-lg font-bold text-white shadow-md shadow-brand-500/20 transition-transform duration-300 group-hover:scale-110">
                 {step.number}
               </span>
               {index < steps.length - 1 && (
@@ -48,7 +50,7 @@ export function HowItWorks() {
             <h3 className="mt-5 text-xl font-semibold text-slate-900">{step.title}</h3>
             <p className="mt-1 text-sm font-medium text-brand-600">{step.timeframe}</p>
             <p className="mt-3 text-base leading-relaxed text-slate-600">{step.description}</p>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

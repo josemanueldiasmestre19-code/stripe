@@ -36,6 +36,9 @@ export default function RootLayout({
   return (
     <html lang="pt" className={inter.variable}>
       <body className="flex min-h-screen flex-col font-sans">
+        <noscript>
+          <style>{".reveal { opacity: 1 !important; transform: none !important; }"}</style>
+        </noscript>
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />

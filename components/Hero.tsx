@@ -1,5 +1,6 @@
 import { siteConfig } from "@/lib/site";
 import { CheckIcon } from "./icons";
+import { Reveal } from "./Reveal";
 
 const audiences = [
   "Founders e startups a validar uma ideia",
@@ -17,16 +18,27 @@ const trustItems = [
 
 export function Hero() {
   return (
-    <section className="section grid gap-12 py-14 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-28">
-      <div>
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+    <section className="section relative grid gap-12 overflow-hidden py-14 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-28">
+      <div
+        className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[32rem] w-[64rem] -translate-x-1/2 rounded-full bg-gradient-to-b from-brand-50 to-transparent opacity-70 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <Reveal>
+        <p className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700">
+          <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-75" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-500" />
+          </span>
           Serviço produtizado · preço fixo
         </p>
 
         <h1 className="mt-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.15]">
           A tua landing page profissional,{" "}
-          <span className="text-brand-600">pronta em 5 dias</span>.
+          <span className="bg-gradient-to-r from-brand-600 to-brand-500 bg-clip-text text-transparent">
+            pronta em 5 dias
+          </span>
+          .
         </h1>
 
         <p className="mt-6 text-lg leading-relaxed text-slate-600">
@@ -39,13 +51,25 @@ export function Hero() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
             href="#pacotes"
-            className="inline-flex items-center justify-center rounded-full bg-brand-600 px-7 py-3.5 text-base font-semibold text-white shadow-md transition-all hover:bg-brand-700 hover:shadow-lg"
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 text-base font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-500/30 active:translate-y-0"
           >
             Ver pacotes e preços
+            <svg
+              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fillRule="evenodd"
+                d="M3 10a.75.75 0 01.75-.75h10.638L11.29 6.15a.75.75 0 111.02-1.1l4.5 4.25a.75.75 0 010 1.1l-4.5 4.25a.75.75 0 11-1.02-1.1l3.098-2.9H3.75A.75.75 0 013 10z"
+                clipRule="evenodd"
+              />
+            </svg>
           </a>
           <a
             href="#como-funciona"
-            className="inline-flex items-center justify-center rounded-full border border-slate-300 px-7 py-3.5 text-base font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50"
+            className="inline-flex items-center justify-center rounded-full border border-slate-300 px-7 py-3.5 text-base font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50 hover:shadow-md active:translate-y-0"
           >
             Como funciona
           </a>
@@ -56,7 +80,7 @@ export function Hero() {
           {trustItems.map((item) => (
             <div
               key={item.label}
-              className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600"
+              className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-brand-50 hover:text-brand-700"
             >
               <span aria-hidden="true">{item.icon}</span>
               <span>{item.label}</span>
@@ -77,15 +101,15 @@ export function Hero() {
             ))}
           </ul>
         </div>
-      </div>
+      </Reveal>
 
       {/* Browser mockup */}
-      <div className="relative">
+      <Reveal delay={150} className="relative">
         <div
           className="absolute -inset-6 -z-10 rounded-3xl bg-gradient-to-br from-brand-100 via-brand-50 to-slate-50 blur-2xl"
           aria-hidden="true"
         />
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        <div className="glow-ring overflow-hidden rounded-2xl border border-slate-200 bg-white ring-1 ring-black/5 transition-transform duration-500 hover:-translate-y-1">
           {/* Browser chrome */}
           <div className="flex items-center gap-1.5 border-b border-slate-100 bg-slate-50 px-4 py-3">
             <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
@@ -95,7 +119,7 @@ export function Hero() {
               <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
-              launchforge.pt
+              launchforge.space
             </div>
           </div>
 
@@ -137,7 +161,7 @@ export function Hero() {
             </div>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

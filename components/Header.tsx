@@ -23,9 +23,10 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+              className="group relative text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
             >
               {link.label}
+              <span className="absolute -bottom-1 left-0 h-px w-0 bg-brand-600 transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </nav>
@@ -33,7 +34,7 @@ export function Header() {
         <div className="hidden md:block">
           <a
             href="/#pacotes"
-            className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700"
+            className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-md hover:shadow-brand-500/30 active:translate-y-0"
           >
             Ver pacotes
           </a>

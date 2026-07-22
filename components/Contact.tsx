@@ -1,11 +1,12 @@
 import { siteConfig } from "@/lib/site";
 import { ContactForm } from "./ContactForm";
+import { Reveal } from "./Reveal";
 
 export function Contact() {
   return (
     <section id="contacto" className="section scroll-mt-20 bg-slate-50 py-16 sm:py-24">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
+        <Reveal>
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Vamos falar sobre o teu projeto
           </h2>
@@ -18,15 +19,15 @@ export function Contact() {
           </p>
           <a
             href={`mailto:${siteConfig.email}`}
-            className="mt-2 inline-block text-lg font-semibold text-brand-600 hover:text-brand-700"
+            className="mt-2 inline-block text-lg font-semibold text-brand-600 transition-colors hover:text-brand-700"
           >
             {siteConfig.email}
           </a>
-        </div>
+        </Reveal>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <Reveal delay={120} className="card-shadow rounded-2xl border border-slate-200 bg-white p-8">
           <ContactForm />
-        </div>
+        </Reveal>
       </div>
     </section>
   );
