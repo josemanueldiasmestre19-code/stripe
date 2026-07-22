@@ -23,41 +23,38 @@ Abre [http://localhost:3000](http://localhost:3000).
 
 ## Configurar o Stripe
 
-1. Cria uma conta Stripe (ou usa uma existente) e ativa o modo de teste.
-2. Em **Product catalog**, cria um produto para cada um dos 8 pacotes
-   definidos em `lib/packages.ts` (Cartão Digital, Brevemente, Landing
-   Express, Landing Simples, Essencial, Standard, Profissional, Empresarial)
-   com o respetivo preço fixo (one-time payment).
-3. Copia o **Price ID** (`price_...`) de cada produto para `.env.local`,
-   usando o nome de variável indicado em `priceEnvVar` de cada pacote:
+A maioria dos pacotes usa **Stripe Payment Links** (`buy.stripe.com/...`)
+diretamente no campo `paymentLink` de cada pacote em `lib/packages.ts` — o
+botão liga logo para esse link, sem passar pelo servidor. Para adicionar ou
+substituir um Payment Link:
 
-   ```
-   STRIPE_PRICE_CARTAO_DIGITAL=price_...
-   STRIPE_PRICE_BREVEMENTE=price_...
-   STRIPE_PRICE_EXPRESS=price_...
-   STRIPE_PRICE_SIMPLES=price_...
-   STRIPE_PRICE_ESSENCIAL=price_...
-   STRIPE_PRICE_STANDARD=price_...
-   STRIPE_PRICE_PROFISSIONAL=price_...
-   STRIPE_PRICE_EMPRESARIAL=price_...
-   ```
+1. No Dashboard da Stripe, em **Payment links**, cria (ou edita) o link do
+   pacote com o preço fixo correto (one-time payment).
+2. Copia o URL do link (`https://buy.stripe.com/...`) para o campo
+   `paymentLink` do pacote correspondente em `lib/packages.ts`.
 
-4. Copia a **Secret key** (`sk_test_...` / `sk_live_...`) para
+O pacote **Empresarial** (3717€) ainda não tem Payment Link definido — usa
+o fluxo antigo de Stripe Checkout Session via API, que precisa de:
+
+1. Uma conta Stripe com a **Secret key** (`sk_test_...` / `sk_live_...`) em
    `STRIPE_SECRET_KEY`. **Nunca** colocar esta chave no código — apenas em
    variáveis de ambiente (`.env.local` localmente, env vars do projeto na
    Vercel).
-5. Define `STRIPE_STATEMENT_DESCRIPTOR` igual ao nome da marca (máx. 22
+2. Um produto em **Product catalog** para o Empresarial, com o **Price ID**
+   (`price_...`) copiado para `STRIPE_PRICE_EMPRESARIAL` em `.env.local`.
+3. `STRIPE_STATEMENT_DESCRIPTOR` igual ao nome da marca (máx. 22
    caracteres, só letras/números/espaços). Nota: o Stripe pode restringir
    descritores personalizados por transação dependendo da configuração da
    conta — se a criação da sessão falhar por causa deste campo, remove-o de
    `app/api/checkout/route.ts`.
-6. Define `NEXT_PUBLIC_SITE_URL` com o domínio final do site (sem `/` no
-   fim) — é usado nos URLs de sucesso/cancelamento e nos links para as
-   páginas legais mostrados no checkout.
+4. `NEXT_PUBLIC_SITE_URL` com o domínio final do site (sem `/` no fim) —
+   é usado nos URLs de sucesso/cancelamento e nos links para as páginas
+   legais mostrados no checkout.
 
-O endpoint `app/api/checkout/route.ts` cria uma Stripe Checkout Session por
-pacote e mostra, no ecrã de pagamento, links para `/termos`,
-`/privacidade` e `/reembolsos`.
+Enquanto `STRIPE_SECRET_KEY` não estiver definida, o botão do Empresarial
+mostra automaticamente "Reservar por email" em vez de falhar. O mesmo
+fluxo (`app/api/checkout/route.ts`) serve de reserva para qualquer pacote
+que não tenha `paymentLink` definido.
 
 ## Formulário de contacto (opcional)
 

@@ -1,6 +1,8 @@
 export type PackageId =
   | "cartao-digital"
+  | "menu-digital"
   | "brevemente"
+  | "pagina-evento"
   | "express"
   | "simples"
   | "essencial"
@@ -19,8 +21,10 @@ export interface ServicePackage {
   revisions: string;
   highlight: boolean;
   ctaLabel: string;
-  /** Nome da variável de ambiente que contém o Price ID do Stripe para este pacote. */
+  /** Nome da variável de ambiente que contém o Price ID do Stripe (usado apenas se não houver paymentLink). */
   priceEnvVar: string;
+  /** Stripe Payment Link direto (buy.stripe.com/...). Quando definido, o botão liga diretamente para aqui. */
+  paymentLink?: string;
 }
 
 export const packages: ServicePackage[] = [
@@ -42,6 +46,27 @@ export const packages: ServicePackage[] = [
     highlight: false,
     ctaLabel: "Reservar — 16€",
     priceEnvVar: "STRIPE_PRICE_CARTAO_DIGITAL",
+    paymentLink: "https://buy.stripe.com/eVq7sMeoUgq4b1n8Yh9R606",
+  },
+  {
+    id: "menu-digital",
+    name: "Menu Digital",
+    price: "17€",
+    priceSuffix: "pagamento único",
+    description:
+      "Página de menu digital para cafés, restaurantes e bares, sempre atualizada, sem custos de impressão.",
+    deliverables: [
+      "1 página de menu digital (mobile-first)",
+      "QR code pronto a imprimir",
+      "Organização por categorias (pratos, bebidas, etc.)",
+      "Deploy incluído (subdomínio)",
+    ],
+    deliveryTime: "2 dias úteis",
+    revisions: "1 ronda de revisões incluída",
+    highlight: false,
+    ctaLabel: "Reservar — 17€",
+    priceEnvVar: "STRIPE_PRICE_MENU_DIGITAL",
+    paymentLink: "https://buy.stripe.com/cNidRagx22zec5rfmF9R605",
   },
   {
     id: "brevemente",
@@ -61,6 +86,27 @@ export const packages: ServicePackage[] = [
     highlight: false,
     ctaLabel: "Reservar — 26€",
     priceEnvVar: "STRIPE_PRICE_BREVEMENTE",
+    paymentLink: "https://buy.stripe.com/dRm6oI4Okfm06L78Yh9R607",
+  },
+  {
+    id: "pagina-evento",
+    name: "Página de Evento",
+    price: "37€",
+    priceSuffix: "pagamento único",
+    description:
+      "Uma página dedicada ao teu evento — casamento, workshop ou lançamento — com toda a informação num só lugar.",
+    deliverables: [
+      "1 página de evento (data, local, programa)",
+      "Formulário de confirmação de presença (RSVP)",
+      "Mapa de localização incorporado",
+      "Design responsivo",
+    ],
+    deliveryTime: "3 dias úteis",
+    revisions: "1 ronda de revisões incluída",
+    highlight: false,
+    ctaLabel: "Reservar — 37€",
+    priceEnvVar: "STRIPE_PRICE_PAGINA_EVENTO",
+    paymentLink: "https://buy.stripe.com/5kQ7sMdkQ2ze8Tfa2l9R604",
   },
   {
     id: "express",
@@ -80,6 +126,7 @@ export const packages: ServicePackage[] = [
     highlight: false,
     ctaLabel: "Reservar — 57€",
     priceEnvVar: "STRIPE_PRICE_EXPRESS",
+    paymentLink: "https://buy.stripe.com/cNifZibcI4Hm5H3eiB9R603",
   },
   {
     id: "simples",
@@ -99,6 +146,7 @@ export const packages: ServicePackage[] = [
     highlight: false,
     ctaLabel: "Reservar — 77€",
     priceEnvVar: "STRIPE_PRICE_SIMPLES",
+    paymentLink: "https://buy.stripe.com/9B6fZibcIa1G0mJfmF9R608",
   },
   {
     id: "essencial",
@@ -119,6 +167,7 @@ export const packages: ServicePackage[] = [
     highlight: false,
     ctaLabel: "Reservar — 137€",
     priceEnvVar: "STRIPE_PRICE_ESSENCIAL",
+    paymentLink: "https://buy.stripe.com/3cI6oIcgM4Hm9XjeiB9R609",
   },
   {
     id: "standard",
@@ -138,6 +187,7 @@ export const packages: ServicePackage[] = [
     highlight: false,
     ctaLabel: "Reservar — 197€",
     priceEnvVar: "STRIPE_PRICE_STANDARD",
+    paymentLink: "https://buy.stripe.com/14AcN62Gca1G1qN5M59R602",
   },
   {
     id: "profissional",
@@ -157,6 +207,7 @@ export const packages: ServicePackage[] = [
     highlight: true,
     ctaLabel: "Reservar — 297€",
     priceEnvVar: "STRIPE_PRICE_PROFISSIONAL",
+    paymentLink: "https://buy.stripe.com/fZu6oIgx2c9Oc5r4I19R60a",
   },
   {
     id: "empresarial",

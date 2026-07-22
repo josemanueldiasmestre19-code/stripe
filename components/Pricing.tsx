@@ -75,7 +75,12 @@ export function Pricing() {
               </div>
 
               <div className={pkg.id === "empresarial" ? "mt-6 lg:mt-0 lg:w-64" : "mt-6"}>
-                <CheckoutButton packageId={pkg.id} label={pkg.ctaLabel} highlight={pkg.highlight} />
+                <CheckoutButton
+                  packageId={pkg.id}
+                  label={pkg.ctaLabel}
+                  highlight={pkg.highlight}
+                  paymentLink={pkg.paymentLink}
+                />
               </div>
             </div>
           </div>

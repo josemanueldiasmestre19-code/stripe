@@ -8,12 +8,28 @@ interface CheckoutButtonProps {
   packageId: PackageId;
   label: string;
   highlight?: boolean;
+  paymentLink?: string;
 }
 
-export function CheckoutButton({ packageId, label, highlight }: CheckoutButtonProps) {
+export function CheckoutButton({ packageId, label, highlight, paymentLink }: CheckoutButtonProps) {
   const [loading, setLoading] = useState(false);
   const [notConfigured, setNotConfigured] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  if (paymentLink) {
+    return (
+      <a
+        href={paymentLink}
+        className={`inline-flex w-full items-center justify-center rounded-full px-6 py-3 text-sm font-semibold shadow-sm transition-colors ${
+          highlight
+            ? "bg-brand-600 text-white hover:bg-brand-700"
+            : "border border-slate-300 text-slate-900 hover:border-slate-400 hover:bg-slate-50"
+        }`}
+      >
+        {label}
+      </a>
+    );
+  }
 
   async function handleClick() {
     setLoading(true);
