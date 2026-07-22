@@ -58,7 +58,7 @@ export default function ReembolsosPage() {
       <p>
         Cada pacote inclui um número fixo de rondas de revisão, indicado na
         página <Link href="/#pacotes">Pacotes</Link> — desde pacotes sem
-        revisões incluídas até revisões ilimitadas no pacote Empresarial.
+        revisões incluídas até 2 rondas nos pacotes mais completos.
       </p>
       <p>
         Uma ronda de revisão consiste num conjunto de pedidos de ajuste a

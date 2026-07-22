@@ -23,7 +23,7 @@ export function Pricing() {
               pkg.highlight
                 ? "border-brand-600 ring-1 ring-brand-600"
                 : "border-slate-200"
-            } ${pkg.id === "empresarial" ? "sm:col-span-2 lg:col-span-4" : ""}`}
+            }`}
           >
             {pkg.highlight && (
               <span className="mb-4 inline-flex w-fit items-center rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
@@ -31,57 +31,41 @@ export function Pricing() {
               </span>
             )}
 
-            <div
-              className={
-                pkg.id === "empresarial"
-                  ? "grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center"
-                  : ""
-              }
-            >
-              <div>
-                <h3 className="text-lg font-semibold text-slate-900">{pkg.name}</h3>
-                <p className="mt-2 text-sm text-slate-600">{pkg.description}</p>
+            <h3 className="text-lg font-semibold text-slate-900">{pkg.name}</h3>
+            <p className="mt-2 text-sm text-slate-600">{pkg.description}</p>
 
-                <div className="mt-5 flex items-baseline gap-2">
-                  <span className="text-3xl font-bold tracking-tight text-slate-900">{pkg.price}</span>
-                  <span className="text-xs text-slate-500">{pkg.priceSuffix}</span>
-                </div>
+            <div className="mt-5 flex items-baseline gap-2">
+              <span className="text-3xl font-bold tracking-tight text-slate-900">{pkg.price}</span>
+              <span className="text-xs text-slate-500">{pkg.priceSuffix}</span>
+            </div>
 
-                <ul
-                  className={
-                    pkg.id === "empresarial"
-                      ? "mt-5 grid gap-2.5 sm:grid-cols-2"
-                      : "mt-5 space-y-2.5"
-                  }
-                >
-                  {pkg.deliverables.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-slate-600">
-                      <CheckIcon className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-600" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+            <ul className="mt-5 space-y-2.5">
+              {pkg.deliverables.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm text-slate-600">
+                  <CheckIcon className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-600" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
 
-                <dl className="mt-5 space-y-2 border-t border-slate-100 pt-5 text-sm">
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-slate-500">Prazo de entrega</dt>
-                    <dd className="font-medium text-slate-900">{pkg.deliveryTime}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-slate-500">Revisões</dt>
-                    <dd className="font-medium text-slate-900">{pkg.revisions}</dd>
-                  </div>
-                </dl>
+            <dl className="mt-5 space-y-2 border-t border-slate-100 pt-5 text-sm">
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-500">Prazo de entrega</dt>
+                <dd className="font-medium text-slate-900">{pkg.deliveryTime}</dd>
               </div>
-
-              <div className={pkg.id === "empresarial" ? "mt-6 lg:mt-0 lg:w-64" : "mt-6"}>
-                <CheckoutButton
-                  packageId={pkg.id}
-                  label={pkg.ctaLabel}
-                  highlight={pkg.highlight}
-                  paymentLink={pkg.paymentLink}
-                />
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-500">Revisões</dt>
+                <dd className="font-medium text-slate-900">{pkg.revisions}</dd>
               </div>
+            </dl>
+
+            <div className="mt-6">
+              <CheckoutButton
+                packageId={pkg.id}
+                label={pkg.ctaLabel}
+                highlight={pkg.highlight}
+                paymentLink={pkg.paymentLink}
+              />
             </div>
           </div>
         ))}

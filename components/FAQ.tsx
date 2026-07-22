@@ -4,12 +4,12 @@ const faqs = [
   {
     question: "Quanto tempo demora a entrega?",
     answer:
-      "O prazo começa a contar a partir do momento em que recebemos o briefing completo e todos os conteúdos (textos, imagens e logótipo). Varia por pacote: desde 2 dias úteis nos pacotes mais simples até 3–4 semanas no Empresarial — consulta o prazo exato de cada pacote na secção Pacotes.",
+      "O prazo começa a contar a partir do momento em que recebemos o briefing completo e todos os conteúdos (textos, imagens e logótipo). Varia por pacote: entre 2 e 5 dias úteis — consulta o prazo exato de cada pacote na secção Pacotes.",
   },
   {
     question: "Quantas revisões estão incluídas?",
     answer:
-      "Depende do pacote escolhido, desde pacotes sem revisões incluídas até revisões ilimitadas no Empresarial, focadas em ajustes de conteúdo, layout e estilo dentro do âmbito acordado no briefing. Consulta o número exato de rondas de cada pacote na secção Pacotes. Pedidos fora do âmbito ou rondas extra são propostos à parte.",
+      "Depende do pacote escolhido, desde pacotes sem revisões incluídas até 2 rondas nos pacotes mais completos, focadas em ajustes de conteúdo, layout e estilo dentro do âmbito acordado no briefing. Consulta o número exato de rondas de cada pacote na secção Pacotes. Pedidos fora do âmbito ou rondas extra são propostos à parte.",
   },
   {
     question: "Posso pedir reembolso?",

@@ -7,8 +7,7 @@ export type PackageId =
   | "simples"
   | "essencial"
   | "standard"
-  | "profissional"
-  | "empresarial";
+  | "profissional";
 
 export interface ServicePackage {
   id: PackageId;
@@ -208,27 +207,6 @@ export const packages: ServicePackage[] = [
     ctaLabel: "Reservar — 297€",
     priceEnvVar: "STRIPE_PRICE_PROFISSIONAL",
     paymentLink: "https://buy.stripe.com/fZu6oIgx2c9Oc5r4I19R60a",
-  },
-  {
-    id: "empresarial",
-    name: "Empresarial",
-    price: "3717€",
-    priceSuffix: "projeto completo",
-    description:
-      "Para empresas que precisam de um site institucional completo, com várias páginas e acompanhamento dedicado.",
-    deliverables: [
-      "Até 8 páginas (Home, Sobre, Serviços, Blog, Contacto, etc.)",
-      "Copywriting completo de todas as páginas",
-      "SEO avançado (dados estruturados, performance)",
-      "Configuração de email profissional e integrações personalizadas",
-      "Gestor de projeto dedicado",
-      "3 meses de suporte técnico após a entrega",
-    ],
-    deliveryTime: "3–4 semanas",
-    revisions: "Revisões ilimitadas dentro do prazo",
-    highlight: false,
-    ctaLabel: "Reservar — 3717€",
-    priceEnvVar: "STRIPE_PRICE_EMPRESARIAL",
   },
 ];
 

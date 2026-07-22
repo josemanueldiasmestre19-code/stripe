@@ -23,7 +23,7 @@ Abre [http://localhost:3000](http://localhost:3000).
 
 ## Configurar o Stripe
 
-A maioria dos pacotes usa **Stripe Payment Links** (`buy.stripe.com/...`)
+Todos os pacotes atuais usam **Stripe Payment Links** (`buy.stripe.com/...`)
 diretamente no campo `paymentLink` de cada pacote em `lib/packages.ts` — o
 botão liga logo para esse link, sem passar pelo servidor. Para adicionar ou
 substituir um Payment Link:
@@ -33,15 +33,17 @@ substituir um Payment Link:
 2. Copia o URL do link (`https://buy.stripe.com/...`) para o campo
    `paymentLink` do pacote correspondente em `lib/packages.ts`.
 
-O pacote **Empresarial** (3717€) ainda não tem Payment Link definido — usa
-o fluxo antigo de Stripe Checkout Session via API, que precisa de:
+Se no futuro adicionares um pacote sem `paymentLink`, o botão usa
+automaticamente o fluxo alternativo de Stripe Checkout Session via API
+(`app/api/checkout/route.ts`), que precisa de:
 
 1. Uma conta Stripe com a **Secret key** (`sk_test_...` / `sk_live_...`) em
    `STRIPE_SECRET_KEY`. **Nunca** colocar esta chave no código — apenas em
    variáveis de ambiente (`.env.local` localmente, env vars do projeto na
    Vercel).
-2. Um produto em **Product catalog** para o Empresarial, com o **Price ID**
-   (`price_...`) copiado para `STRIPE_PRICE_EMPRESARIAL` em `.env.local`.
+2. Um produto em **Product catalog** para esse pacote, com o **Price ID**
+   (`price_...`) copiado para a variável indicada em `priceEnvVar` do
+   pacote em `.env.local`.
 3. `STRIPE_STATEMENT_DESCRIPTOR` igual ao nome da marca (máx. 22
    caracteres, só letras/números/espaços). Nota: o Stripe pode restringir
    descritores personalizados por transação dependendo da configuração da
@@ -51,10 +53,8 @@ o fluxo antigo de Stripe Checkout Session via API, que precisa de:
    é usado nos URLs de sucesso/cancelamento e nos links para as páginas
    legais mostrados no checkout.
 
-Enquanto `STRIPE_SECRET_KEY` não estiver definida, o botão do Empresarial
-mostra automaticamente "Reservar por email" em vez de falhar. O mesmo
-fluxo (`app/api/checkout/route.ts`) serve de reserva para qualquer pacote
-que não tenha `paymentLink` definido.
+Enquanto `STRIPE_SECRET_KEY` não estiver definida, esse botão mostra
+automaticamente "Reservar por email" em vez de falhar.
 
 ## Formulário de contacto (opcional)
 
