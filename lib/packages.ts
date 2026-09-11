@@ -1,6 +1,5 @@
 export type PackageId =
-  | "cartao-digital"
-  | "menu-digital"
+  | "cartao-menu-digital"
   | "brevemente"
   | "pagina-evento"
   | "express"
@@ -28,44 +27,24 @@ export interface ServicePackage {
 
 export const packages: ServicePackage[] = [
   {
-    id: "cartao-digital",
-    name: "Cartão Digital",
-    price: "16$",
+    id: "cartao-menu-digital",
+    name: "Cartão ou Menu Digital",
+    price: "19$",
     priceSuffix: "pagamento único",
     description:
-      "Uma página simples com os teus links e contactos essenciais, pronta em 2 dias.",
+      "Uma página simples com os teus links e contactos essenciais ou com o menu digital do teu café, restaurante ou bar, pronta em 2 dias.",
     deliverables: [
-      "1 página estilo link-in-bio",
+      "1 página estilo link-in-bio ou menu digital (mobile-first)",
       "Personalização de cores, logótipo e texto",
-      "Link direto para WhatsApp/email",
-      "Deploy incluído (subdomínio)",
-    ],
-    deliveryTime: "2 dias úteis",
-    revisions: "Sem revisões incluídas",
-    highlight: false,
-    ctaLabel: "Reservar — 16$",
-    priceEnvVar: "STRIPE_PRICE_CARTAO_DIGITAL",
-    paymentLink: "https://buy.stripe.com/dRmeVeeoUfm0d9v1vP9R60m",
-  },
-  {
-    id: "menu-digital",
-    name: "Menu Digital",
-    price: "17$",
-    priceSuffix: "pagamento único",
-    description:
-      "Página de menu digital para cafés, restaurantes e bares, sempre atualizada, sem custos de impressão.",
-    deliverables: [
-      "1 página de menu digital (mobile-first)",
-      "QR code pronto a imprimir",
-      "Organização por categorias (pratos, bebidas, etc.)",
+      "Link direto para WhatsApp/email ou QR code pronto a imprimir",
       "Deploy incluído (subdomínio)",
     ],
     deliveryTime: "2 dias úteis",
     revisions: "1 ronda de revisões incluída",
     highlight: false,
-    ctaLabel: "Reservar — 17$",
-    priceEnvVar: "STRIPE_PRICE_MENU_DIGITAL",
-    paymentLink: "https://buy.stripe.com/8x2bJ2eoU4Hmc5r6Q99R60l",
+    ctaLabel: "Reservar — 19$",
+    priceEnvVar: "STRIPE_PRICE_CARTAO_MENU_DIGITAL",
+    paymentLink: "https://buy.stripe.com/dRm8wQ0y4ehW7Pbdex9R60r",
   },
   {
     id: "brevemente",
